@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos 提案書 ｜ 株式会社florka 様 定期購入LP制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#141F1A;
+    --bg-section:#1D2E25;
+    --bg-section2:#243A2E;
+    --gold:#C9A05C;
+    --gold-soft:#E3C286;
+    --sage:#8FAE94;
+    --cream:#EDE8DD;
+    --text-light:#F4F1E8;
+    --line:rgba(201,160,92,0.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-light);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.mincho{
+    font-family:'Shippori Mincho', serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:0.22em;
+    color:var(--gold-soft);
+    font-weight:500;
+    margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--gold-soft);
+    display:inline-block;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 0 100px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(201,160,92,0.10), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(143,174,148,0.14), transparent 50%),
+      linear-gradient(170deg, #141F1A 0%, #16241D 60%, #1A2A22 100%);
+  }
+  .vessel{
+    position:absolute;
+    right:-180px;
+    top:50%;
+    transform:translateY(-50%);
+    width:640px;
+    height:640px;
+    pointer-events:none;
+  }
+  .vessel::before,
+  .vessel::after,
+  .vessel .ring{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--line);
+  }
+  .vessel::before{
+    inset:0;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(201,160,92,0.18), transparent 60%),
+      radial-gradient(circle at 65% 70%, rgba(143,174,148,0.14), transparent 55%);
+    border:1px solid rgba(201,160,92,0.22);
+    animation:spin 70s linear infinite;
+  }
+  .ring{inset:80px;animation:spin 50s linear infinite reverse;}
+  .ring2{position:absolute;inset:160px;border-radius:50%;border:1px solid rgba(143,174,148,0.25);animation:spin 90s linear infinite;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+  .hero-inner{position:relative;z-index:2;max-width:640px;}
+  .hero h1{
+    font-size:clamp(32px,5vw,54px);
+    font-weight:800;
+    color:var(--text-light);
+    line-height:1.5;
+    margin-bottom:24px;
+  }
+  .hero h1 span{color:var(--gold-soft);}
+  .hero p.lead{
+    font-size:15px;
+    color:#CBD7CC;
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .client-tag{
+    display:inline-block;
+    border:1px solid var(--line);
+    padding:10px 20px;
+    border-radius:999px;
+    font-size:13px;
+    color:var(--sage);
+    letter-spacing:0.05em;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .section-title{
+    font-size:clamp(24px,3.4vw,36px);
+    font-weight:700;
+    margin-bottom:22px;
+    color:var(--text-light);
+  }
+  .section-title .accent{color:var(--gold-soft);}
+  .section-sub{
+    color:#C6D2C8;
+    font-size:15px;
+    max-width:620px;
+    margin-bottom:60px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--bg-section);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .understand-quote{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    line-height:2;
+    color:var(--gold-soft);
+    border-left:2px solid var(--gold);
+    padding-left:28px;
+  }
+  .understand-list{list-style:none;}
+  .understand-list li{
+    display:flex;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid rgba(237,232,221,0.08);
+    font-size:14.5px;
+    color:#D6DFD6;
+  }
+  .understand-list li .num{
+    font-family:'Shippori Mincho',serif;
+    color:var(--gold);
+    font-size:18px;
+    min-width:28px;
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .value-card{
+    background:linear-gradient(160deg, #1E2F26, #16221C);
+    border:1px solid rgba(201,160,92,0.18);
+    border-radius:6px;
+    padding:36px 28px;
+    transition:transform .35s ease, border-color .35s ease, background .35s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .value-card::after{
+    content:"";
+    position:absolute;
+    right:-30px;bottom:-30px;
+    width:110px;height:110px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(201,160,92,0.14), transparent 70%);
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+    background:linear-gradient(160deg, #233A2D, #19261F);
+  }
+  .value-num{
+    font-family:'Shippori Mincho',serif;
+    font-size:13px;
+    color:var(--sage);
+    letter-spacing:0.15em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:19px;
+    margin-bottom:14px;
+    color:var(--text-light);
+  }
+  .value-card p{
+    font-size:13.5px;
+    color:#C6D2C8;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule{
+    background:var(--bg-section2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .timeline{
+    position:relative;
+    margin-top:20px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:19px;
+    top:6px;
+    bottom:6px;
+    width:1px;
+    background:linear-gradient(var(--gold), rgba(201,160,92,0.05));
+  }
+  .tl-item{
+    position:relative;
+    padding-left:60px;
+    margin-bottom:46px;
+  }
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:12px;top:4px;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--bg-deep);
+    border:2px solid var(--gold);
+  }
+  .tl-item .tl-step{
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:var(--gold-soft);
+    margin-bottom:8px;
+  }
+  .tl-item h3{
+    font-size:18px;
+    color:var(--text-light);
+    margin-bottom:8px;
+  }
+  .tl-item p{
+    font-size:13.5px;
+    color:#C6D2C8;
+    max-width:560px;
+  }
+  .deadline-box{
+    margin-top:56px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    background:rgba(201,160,92,0.05);
+  }
+  .deadline-box .d-label{font-size:12px;color:var(--sage);letter-spacing:0.1em;margin-bottom:6px;}
+  .deadline-box .d-date{font-family:'Shippori Mincho',serif;font-size:22px;color:var(--gold-soft);}
+
+  /* ===== CLOSING ===== */
+  .closing{
+    text-align:center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,160,92,0.12), transparent 55%),
+      var(--bg-deep);
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,40px);
+    margin-bottom:22px;
+    color:var(--text-light);
+  }
+  .closing p{
+    color:#C6D2C8;
+    max-width:520px;
+    margin:0 auto 42px;
+    font-size:14.5px;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:18px 48px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    color:var(--gold-soft);
+    font-size:14px;
+    letter-spacing:0.1em;
+    transition:all .3s ease;
+    position:relative;
+  }
+  .cta-btn:hover{
+    background:var(--gold);
+    color:#16241D;
+  }
+  .meta-note{
+    margin-top:30px;
+    font-size:12px;
+    color:#7E8F82;
+  }
+
+  footer{
+    padding:40px 0;
+    text-align:center;
+    font-size:12px;
+    color:#64756A;
+    border-top:1px solid rgba(237,232,221,0.07);
+  }
+
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+    .vessel{width:420px;height:420px;right:-160px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 22px;}
+    section{padding:80px 0;}
+    .value-grid{grid-template-columns:1fr;}
+    .hero{padding:140px 0 80px;min-height:auto;}
+    .deadline-box{flex-direction:column;align-items:flex-start;}
+    .vessel{width:300px;height:300px;right:-140px;opacity:0.7;}
+    .understand-quote{font-size:18px;padding-left:18px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="vessel">
+    <div class="ring"></div>
+    <div class="ring2"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">KAIROS DESIGN PROPOSAL</div>
+    <h1>続けたくなる朝を、<br><span>デザイン</span>するLP。</h1>
+    <p class="lead">
+      株式会社florka様が育ててこられた食品サブスクリプションブランドへ、
+      Kairosより定期購入LPのご提案をお届けします。
+      一度の購入で終わらせない、"続く理由"を伝える設計と実装をご一緒させてください。
+    </p>
+    <span class="client-tag">For 株式会社florka 様 ｜ Shopify定期購入LP制作</span>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="eyebrow">YOUR CHALLENGE</div>
+    <h2 class="section-title">サブスクの壁は、<span class="accent">"初回"</span>では終わらない。</h2>
+    <p class="section-sub">
+      初回購入のハードルを越えても、2回目・3回目へとつながらなければ、
+      サブスクという仕組みは育ちません。今回のご依頼を拝見し、
+      florka様が本当に向き合おうとしているのは「購入後も安心して続けられる」
+      という体験設計そのものだと理解しました。
+    </p>
+
+    <div class="understand-grid">
+      <div class="understand-quote">
+        「縛りがあっても、<br>この店なら大丈夫」<br>
+        そう思っていただくための、<br>静かな説得力を。
+      </div>
+      <ul class="understand-list">
+        <li><span class="num">01</span>30〜50代・共働き健康志向層に響く、誠実で高級感のあるトーン設計</li>
+        <li><span class="num">02</span>初回特典／定期縛り・解約条件を、不安を生まない見せ方で明記</li>
+        <li><span class="num">03</span>12〜15セクションにわたる情報量を、離脱させず読ませる構成力</li>
+        <li><span class="num">04</span>お客様の声・Q&amp;Aを「売り込み」ではなく「安心材料」として配置</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="eyebrow">WHAT KAIROS BRINGS</div>
+    <h2 class="section-title">Kairosが提供できる<span class="accent">5つの価値</span></h2>
+    <p class="section-sub">
+      デザインだけ、実装だけでは終わらせません。
+      Shopifyでの定期購入導線を熟知したチームが、構成の意図まで含めて形にします。
+    </p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-num">01 ／ SHOPIFY</span>
+        <h3>Shopify実装の確かな経験</h3>
+        <p>サブスクアプリとの連携や定期購入導線を踏まえたLP実装に対応。公開後の運用保守も見据えたコーディングを行います。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">02 ／ STRATEGY</span>
+        <h3>CVRに効く構成の磨き込み</h3>
+        <p>ご提供いただくワイヤー・ラフ案をベースに、FVの訴求順序やCTA配置など、定期購入特有の離脱ポイントをブラッシュアップします。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">03 ／ DESIGN</span>
+        <h3>安心感と高級感の両立</h3>
+        <p>食品D2Cならではの"素材の信頼"と"続けやすさ"を、色・余白・写真の見せ方で両立させるデザインを設計します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">04 ／ RESPONSIVE</span>
+        <h3>モバイルファーストの実装精度</h3>
+        <p>想定ターゲットの多くがスマートフォンから流入することを前提に、SP表示での読みやすさ・ボタン操作性を優先設計します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">05 ／ SUPPORT</span>
+        <h3>素材・コピーの相談にも伴走</h3>
+        <p>商品写真や原材料情報を活かしつつ、不足するコピーや構成についても、ご相談しながら一緒に組み立てていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="wrap">
+    <div class="eyebrow">HOW WE WORK</div>
+    <h2 class="section-title">進め方の<span class="accent">イメージ</span></h2>
+    <p class="section-sub">
+      限られた予算・期間の中でも品質を落とさないよう、工程をシンプルに設計しています。
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-step">STEP 01</div>
+        <h3>ヒアリング・構成すり合わせ</h3>
+        <p>ワイヤー／ラフ案、商品情報、ターゲット像を共有いただき、12〜15セクションの構成案を確定します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-step">STEP 02</div>
+        <h3>デザインカンプ作成</h3>
+        <p>FVから購入特典、Q&amp;A、お客様の声まで、安心感と高級感を軸にしたデザインを一式作成します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-step">STEP 03</div>
+        <h3>コーディング・Shopify実装</h3>
+        <p>PCデザインを基準に、レスポンシブを前提としたコーディングとShopifyへの組み込みを行います。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-step">STEP 04</div>
+        <h3>SP調整・最終確認</h3>
+        <p>スマートフォン表示の見え方・操作性を調整し、表記（定期縛り・解約条件など）の最終チェックを行います。</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-step">STEP 05</div>
+        <h3>納品・公開サポート</h3>
+        <p>公開後の表示崩れや軽微な調整にも、一定期間サポートいたします。</p>
+      </div>
+    </div>
+
+    <div class="deadline-box">
+      <div>
+        <div class="d-label">ご希望納期</div>
+        <div class="d-date">2027年1月20日</div>
+      </div>
+      <div style="font-size:13px;color:#C6D2C8;max-width:360px;">
+        逆算スケジュールで進行させていただくため、まずは構成すり合わせのお時間を早めに確保できればと考えています。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">NEXT STEP</div>
+    <h2 class="mincho">まずは30分、<br>構成案のお話から。</h2>
+    <p>
+      ワイヤーやラフ案がまだ固まっていない段階でも構いません。
+      florka様が大切にされている商品の背景やお客様像をうかがいながら、
+      このLPが「続ける理由」を伝えるものになるよう、一緒に組み立てていきます。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談する</a>
+    <div class="meta-note">株式会社florka 様 専用提案ページ ／ Kairos Web制作・システム開発チーム</div>
+  </div>
+</section>
+
+<footer>
+  © Kairos ｜ Web Design &amp; Development Team
+</footer>
+
+</body>
+</html>
